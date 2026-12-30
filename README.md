@@ -1,12 +1,14 @@
 # Contaflux
 
+*[Read this in English](README.en.md)*
+
 Conta veículos que passam por uma via, a partir de um vídeo de câmera fixa.
 Cada carro é acompanhado quadro a quadro e contado uma única vez, no instante em
 que atravessa uma linha desenhada na cena. Além do total, o programa separa por
 sentido, classifica por porte e estima velocidade.
 
 Trabalho de Processamento de Imagens e Sinais, feito por Fabrício Júnio Almeida
-Dias, Camila Pereira Raimundo, Luan Miranda Padilha e Kauã Limão Nunes.
+Dias, Camila Pereira Raimundo, Luan Padilha Miranda e Kauã Limão Nunes.
 
 **Para instalar e usar passo a passo, veja o [TUTORIAL.md](TUTORIAL.md).** Quem
 só quer ver rodando pode baixar o `Contaflux.exe` em
