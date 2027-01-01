@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contaflux"
-version = "1.0.0"
+version = "1.1.0"
 description = "Conta veículos que cruzam uma linha em vídeo de câmera fixa"
 readme = "README.md"
 requires-python = ">=3.10"
