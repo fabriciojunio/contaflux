@@ -20,6 +20,7 @@ from contaflux.cena import (
     ParametrosCena,
     veiculos_regulares,
     veiculos_variados,
+    via_de_mao_dupla,
 )
 from contaflux.contagem import Linha
 from contaflux.perfis import RODOVIA, URBANO
@@ -132,6 +133,16 @@ def test_sentido_da_direita_para_a_esquerda(quantidade):
     assert contagem.total == cena.travessias_esperadas(320.0)
     assert contagem.saidas == 0
     assert contagem.entradas == contagem.total
+
+
+@pytest.mark.parametrize('intervalo', [52, 28])
+@pytest.mark.parametrize('semente', [1000, 1002, 1003, 1007])
+def test_mao_dupla_conta_os_dois_sentidos(semente, intervalo):
+    """Veículos se cruzam em cima da linha, com folga e em trânsito denso."""
+    parametros = ParametrosCena(quadros=420, semente=semente)
+    parametros.veiculos = via_de_mao_dupla(4, parametros, intervalo=intervalo)
+    contagem = contar(GeradorDeCena(parametros))
+    assert (contagem.entradas, contagem.saidas) == (4, 4)
 
 
 # --------------------------------------------------------------------------

@@ -14,7 +14,7 @@ demais faria os testes passarem sem dizer nada sobre vídeo de verdade.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import cv2
 import numpy as np
@@ -165,6 +165,33 @@ def veiculos_variados(
             )
         )
     return veiculos
+
+
+def via_de_mao_dupla(
+    por_sentido: int,
+    parametros: ParametrosCena,
+    intervalo: int = 52,
+    semente: int | None = None,
+) -> list[Veiculo]:
+    """Dois sentidos ao mesmo tempo, cada um na sua faixa.
+
+    Quem vem da esquerda usa as duas faixas de baixo e quem vem da direita usa a
+    de cima. As filas entram alternadas, então os veículos se cruzam perto do
+    meio da cena, que é onde fica a linha de contagem. É o pior lugar para duas
+    manchas se encostarem, e é também o mais comum em via de verdade.
+    """
+    base = semente if semente is not None else parametros.semente
+    # O segundo sorteio precisa ser outro, e não o vizinho: sementes em sequência
+    # fariam o sentido B de uma cena repetir o sentido A da cena seguinte.
+    ida = veiculos_regulares(por_sentido, parametros, intervalo, 1, base)
+    volta = veiculos_regulares(
+        por_sentido, parametros, intervalo, -1, base + 5000, inicio=20 + intervalo // 2
+    )
+    faixas_da_ida = [int(parametros.altura * f) for f in (0.60, 0.74)]
+    faixa_da_volta = int(parametros.altura * 0.42)
+    return [
+        replace(v, y=faixas_da_ida[i % 2] - v.altura // 2) for i, v in enumerate(ida)
+    ] + [replace(v, y=faixa_da_volta - v.altura // 2) for v in volta]
 
 
 class GeradorDeCena:
