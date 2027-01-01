@@ -68,7 +68,7 @@ def test_quadros_de_aquecimento_nao_produzem_alvos(aquecimento):
     """Antes de o fundo ser aprendido, a cena inteira vira movimento."""
     cf = contador(travessia(quadros=40), aquecimento=aquecimento)
     quadro = np.zeros((360, 640, 3), dtype=np.uint8)
-    for i in range(aquecimento):
+    for _ in range(aquecimento):
         estado = cf.processar(quadro)
         assert estado.aquecendo is True
         assert estado.alvos == {}

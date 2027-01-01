@@ -9,8 +9,8 @@ from contaflux.contagem import Linha
 from contaflux.selecao import (
     EXTENSOES,
     EstadoDoDesenho,
-    desenhar_previa,
     descrever,
+    desenhar_previa,
     listar_videos,
     primeiro_quadro_util,
 )

@@ -12,7 +12,7 @@ license = { text = "MIT" }
 dependencies = ["numpy>=1.26", "opencv-python>=4.8,<5"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4", "pytest-cov>=4.1", "pytest-xdist>=3.5"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "pytest-xdist>=3.5", "ruff>=0.14", "mypy>=1.18"]
 
 [project.scripts]
 contaflux = "contaflux.cli:main"
@@ -25,6 +25,30 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-q"
 markers = ["lento: processa uma cena inteira de vídeo, quadro a quadro"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# A linha longa que sobra depois do formatador é texto, e quebrar texto não ajuda.
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.mypy]
+files = ["src", "estudos"]
+mypy_path = "src"
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+# Dependência opcional, instalada só por quem usa o detector por rede neural.
+module = ["ultralytics.*"]
+ignore_missing_imports = true
 
 [tool.coverage.run]
 source = ["src/contaflux"]

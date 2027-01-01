@@ -117,12 +117,17 @@ def veiculos_regulares(
                 largura=largura,
                 altura=altura,
                 velocidade=float(gerador.uniform(4.5, 7.5)),
-                cor=tuple(int(v) for v in gerador.integers(40, 220, 3)),
+                cor=_sortear_cor(gerador, 40, 220),
                 sentido=sentido,
                 porte=CARRO,
             )
         )
     return veiculos
+
+
+def _sortear_cor(gerador: np.random.Generator, menor: int, maior: int) -> tuple[int, int, int]:
+    azul, verde, vermelho = gerador.integers(menor, maior, 3)
+    return int(azul), int(verde), int(vermelho)
 
 
 def veiculos_variados(
@@ -159,7 +164,7 @@ def veiculos_variados(
                 # para medir classificação por tamanho, e um veículo de baixo
                 # contraste que some antes de ser classificado só embaralharia
                 # o que o teste mede.
-                cor=tuple(int(v) for v in gerador.integers(150, 240, 3)),
+                cor=_sortear_cor(gerador, 150, 240),
                 sentido=sentido,
                 porte=porte,
             )
@@ -300,7 +305,7 @@ class GeradorDeCena:
         """Grava a cena em arquivo, para poder ser aberta como vídeo real."""
         p = self.parametros
         escritor = cv2.VideoWriter(
-            caminho, cv2.VideoWriter_fourcc(*'mp4v'), p.fps, (p.largura, p.altura)
+            caminho, cv2.VideoWriter.fourcc(*'mp4v'), p.fps, (p.largura, p.altura)
         )
         try:
             for quadro in self.quadros():

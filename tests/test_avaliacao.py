@@ -74,10 +74,10 @@ def forca_bruta(gabarito, contados, tolerancia):
     menor = min(len(gabarito), len(contados))
     for tamanho in range(menor, 0, -1):
         somas = [
-            sum(abs(gabarito[i] - contados[j]) for i, j in zip(escolha, ordem))
+            sum(abs(gabarito[i] - contados[j]) for i, j in zip(escolha, ordem, strict=True))
             for escolha in itertools.combinations(range(len(gabarito)), tamanho)
             for ordem in itertools.permutations(range(len(contados)), tamanho)
-            if all(abs(gabarito[i] - contados[j]) <= tolerancia for i, j in zip(escolha, ordem))
+            if all(abs(gabarito[i] - contados[j]) <= tolerancia for i, j in zip(escolha, ordem, strict=True))
         ]
         if somas:
             return tamanho, min(somas)

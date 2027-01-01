@@ -14,12 +14,15 @@ qualquer coisa acontecer é um jeito ruim de começar.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from math import isfinite
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 from contaflux import __version__
 from contaflux.avaliacao import TOLERANCIA_S, Travessia, avaliar, ler_travessias
@@ -106,10 +109,8 @@ def preparar_console() -> None:
         pass
 
     for fluxo in (sys.stdin, sys.stdout, sys.stderr):
-        try:
-            fluxo.reconfigure(encoding='utf-8')
-        except (AttributeError, ValueError, OSError):
-            pass
+        with contextlib.suppress(AttributeError, ValueError, OSError):
+            fluxo.reconfigure(encoding='utf-8')  # type: ignore[union-attr]
 
 
 def pasta_ao_lado_do_executavel(pasta: str) -> str:
@@ -331,7 +332,7 @@ def _cena_de_demonstracao(quantidade: int, inicio: int = 20) -> GeradorDeCena:
 class Entrada:
     """De onde vêm os quadros e o que se sabe sobre eles."""
 
-    quadros: object
+    quadros: Iterable[np.ndarray]
     largura: int
     altura: int
     fps: float
@@ -640,7 +641,7 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
                     if escritor is None:
                         escritor = cv2.VideoWriter(
                             argumentos.gravar,
-                            cv2.VideoWriter_fourcc(*'mp4v'),
+                            cv2.VideoWriter.fourcc(*'mp4v'),
                             fps,
                             (imagem.shape[1], imagem.shape[0]),
                         )

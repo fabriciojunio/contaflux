@@ -7,6 +7,8 @@ números errados e param de valer alguma coisa.
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import pytest
 
@@ -101,7 +103,7 @@ def test_entradas_sao_espacadas_pelo_intervalo(intervalo):
     p = ParametrosCena()
     veiculos = veiculos_regulares(6, p, intervalo=intervalo, semente=1)
     entradas = [v.entrada_quadro for v in veiculos]
-    assert all(b - a == intervalo for a, b in zip(entradas, entradas[1:]))
+    assert all(b - a == intervalo for a, b in itertools.pairwise(entradas))
 
 
 @pytest.mark.parametrize('semente', range(1, 12))

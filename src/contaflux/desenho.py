@@ -17,6 +17,7 @@ import numpy as np
 from contaflux.contagem import Contagem, Linha
 from contaflux.rastreio import Alvo
 
+
 def sem_acento(texto: str) -> str:
     """Texto que o OpenCV consegue desenhar.
 

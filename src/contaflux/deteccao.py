@@ -170,7 +170,7 @@ class DetectorDeMovimento:
         self.fracao_maxima_do_quadro = fracao_maxima_do_quadro
         self.compensar_luz = compensar_luz
         self._nucleo = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-        self._brilho_de_referencia: float | None = None
+        self._brilho_de_referencia = 0.0
         self._brilho_suavizado: float = 0.0
         self._quadros_medidos: int = 0
 
@@ -201,8 +201,8 @@ class DetectorDeMovimento:
 
         if self._quadros_medidos < QUADROS_PARA_REFERENCIA:
             anteriores = self._quadros_medidos
-            atual = self._brilho_de_referencia or 0.0
-            self._brilho_de_referencia = (atual * anteriores + brilho) / (anteriores + 1)
+            soma = self._brilho_de_referencia * anteriores + brilho
+            self._brilho_de_referencia = soma / (anteriores + 1)
             self._brilho_suavizado = self._brilho_de_referencia
             self._quadros_medidos += 1
             return quadro
@@ -303,11 +303,11 @@ class DetectorDeMovimento:
         atrapalhar a própria calibração. Com rótulos, os pixels fortes de todas
         as regiões saem numa passada só.
         """
-        total, rotulos, estatisticas, _ = cv2.connectedComponentsWithStats(completa, 8)
+        total, rotulos, estatisticas, _ = cv2.connectedComponentsWithStats(completa, connectivity=8)
         if total <= 1:
             return []
 
-        fortes_por_regiao = np.bincount(rotulos[forte > 0], minlength=total)
+        fortes_por_regiao = np.bincount(rotulos[forte > 0].astype(np.intp), minlength=total)
 
         escuros: list[Deteccao] = []
         for indice in range(1, total):

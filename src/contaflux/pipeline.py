@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from contaflux.contagem import Contagem, ContadorDeLinha, Linha
+from contaflux.contagem import ContadorDeLinha, Contagem, Linha
 from contaflux.deteccao import Deteccao, DetectorDeMovimento
 from contaflux.perfis import PADRAO, Perfil
 from contaflux.porte import DESCONHECIDO

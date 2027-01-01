@@ -9,6 +9,7 @@ veículo inventado; o que sobra do outro é veículo perdido.
 from __future__ import annotations
 
 import csv
+import io
 from dataclasses import dataclass, field
 from math import isfinite, sqrt
 from pathlib import Path
@@ -149,11 +150,11 @@ def casar(
             opcoes = [melhor[i - 1][j], melhor[i][j - 1]]
             desvio = abs(gabarito[i - 1] - contados[j - 1])
             if desvio <= tolerancia:
-                pares, soma = melhor[i - 1][j - 1]
-                opcoes.append((pares + 1, soma - desvio))
+                formados, soma = melhor[i - 1][j - 1]
+                opcoes.append((formados + 1, soma - desvio))
             melhor[i][j] = max(opcoes)
 
-    pares = []
+    pares: list[tuple[int, int]] = []
     i, j = n, m
     while i and j:
         if melhor[i][j] == melhor[i - 1][j]:
@@ -195,10 +196,10 @@ def ler_travessias(caminho: str | Path) -> list[Travessia]:
     conta, abre na planilha, corrige o que estiver errado e usa como gabarito.
     """
     try:
-        arquivo = Path(caminho).open(encoding='utf-8-sig', newline='')
+        texto = Path(caminho).read_text(encoding='utf-8-sig')
     except OSError as erro:
         raise ValueError(f'Não foi possível abrir o gabarito: {caminho}') from erro
-    with arquivo:
+    with io.StringIO(texto) as arquivo:
         leitor = csv.DictReader(arquivo)
         faltando = {'segundo', 'sentido'} - set(leitor.fieldnames or ())
         if faltando:
