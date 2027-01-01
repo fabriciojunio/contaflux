@@ -192,6 +192,27 @@ pytest                    # the whole suite
 pytest -m "not lento"     # without the video validations, for use while working
 ```
 
+### How far it holds
+
+The parameters were tuned on the scenes of the test suite, so getting those right says little. A [separate study](RESISTENCIA.md) (in Portuguese) uses other scenes and
+worsens one condition at a time, with 240 vehicles per point:
+
+![Crossings found and correct counts as noise, light and spacing get worse](estudos/resistencia.svg)
+
+- **Changing light** did not get in the way, not even with a 30% swing in brightness.
+- **Vehicles very close together** merge, and the count falls short: with 6 frames between one and the next, it finds 81%.
+- **High noise** makes the counter invent vehicles: with a deviation of 16 gray levels, 24% of the counts never happened. It is the most dangerous error, because the
+  number still looks reasonable.
+
+### Checking it on your video
+
+Given a CSV with `segundo` (second) and `sentido` (direction) annotated by a person, the program compares crossing by crossing and gives the instant of each error:
+
+```
+contaflux rua.mp4 --fita fita.png          # image of the line over time, to annotate faster
+contaflux rua.mp4 --gabarito anotado.csv   # found, correct, missed and invented
+```
+
 ## Installation
 
 ```
@@ -212,6 +233,9 @@ Requires Python 3.10 or later. The only dependencies are NumPy and OpenCV.
 | `--csv arquivo` | saves the crossings to a spreadsheet |
 | `--json arquivo` | saves the full report |
 | `--gravar arquivo.mp4` | saves the annotated video |
+| `--gabarito arquivo.csv` | checks crossing by crossing against an annotated answer |
+| `--tolerancia N` | seconds accepted between the count and the annotated answer |
+| `--fita arquivo.png` | saves the finish strip: one column per frame, only the line |
 | `--mascara` | shows the movement mask alongside |
 | `--sem-janela` | processes in batch, with no interface |
 | `--largura N` | shrinks the video before processing |
@@ -315,10 +339,14 @@ src/contaflux/
   video.py          reading from file and camera
   desenho.py        visual annotation
   relatorio.py      CSV, JSON and summary
+  avaliacao.py      crossing by crossing check against the annotated answer
+  fita.py           image of the line over time
   cli.py            command line
 
 baixar_videos.py    downloads the collection of sample videos
 empacotar.py        builds the executable
+estudos/            resistance study and its chart
+docs/adr/           architecture decisions
 ```
 
 ## License

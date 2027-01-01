@@ -243,6 +243,30 @@ pytest                    # a suíte inteira
 pytest -m "not lento"     # sem as validações de vídeo, para uso durante o trabalho
 ```
 
+### Até onde aguenta
+
+Os parâmetros foram ajustados nas cenas da suíte, então acertar nelas diz pouco. Um
+[estudo à parte](RESISTENCIA.md) usa outras cenas e piora uma condição de cada vez, com
+240 veículos por ponto:
+
+![Cruzamentos encontrados e contagens corretas conforme ruído, luz e espaço entre veículos](estudos/resistencia.svg)
+
+- **Mudança de luz** não atrapalhou, nem com 30% de variação no brilho.
+- **Veículos muito próximos** se juntam, e a contagem erra para menos: com 6 quadros entre
+  um e outro, encontra 81%.
+- **Ruído alto** faz o contador inventar: com desvio de 16 tons, 24% das contagens não
+  existiram. É o erro mais perigoso, porque o número continua parecendo razoável.
+
+### Conferir no seu vídeo
+
+Com um CSV de `segundo` e `sentido` anotado por uma pessoa, o programa compara passagem
+por passagem e diz o instante de cada erro:
+
+```
+contaflux rua.mp4 --fita fita.png          # imagem da linha no tempo, para anotar mais rápido
+contaflux rua.mp4 --gabarito anotado.csv   # encontrados, corretos, perdidos e inventados
+```
+
 ## Instalação
 
 ```
@@ -263,6 +287,9 @@ Requer Python 3.10 ou mais novo. As únicas dependências são NumPy e OpenCV.
 | `--csv arquivo` | grava as passagens em planilha |
 | `--json arquivo` | grava o relatório completo |
 | `--gravar arquivo.mp4` | grava o vídeo anotado |
+| `--gabarito arquivo.csv` | confere passagem por passagem com um gabarito anotado |
+| `--tolerancia N` | segundos aceitos entre a contagem e o gabarito |
+| `--fita arquivo.png` | grava a fita de chegada: uma coluna por quadro, só da linha |
 | `--mascara` | mostra a máscara de movimento ao lado |
 | `--sem-janela` | processa em lote, sem interface |
 | `--largura N` | reduz o vídeo antes de processar |
@@ -402,10 +429,14 @@ src/contaflux/
   video.py          leitura de arquivo e de câmera
   desenho.py        anotação visual
   relatorio.py      CSV, JSON e resumo
+  avaliacao.py      conferência passagem por passagem com o gabarito
+  fita.py           imagem da linha ao longo do tempo
   cli.py            linha de comando
 
 baixar_videos.py    baixa a coleção de vídeos de exemplo
 empacotar.py        gera o executável
+estudos/            estudo de resistência e o gráfico dele
+docs/adr/           decisões de arquitetura
 ```
 
 ## Licença
