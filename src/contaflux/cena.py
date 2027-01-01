@@ -324,6 +324,10 @@ class GeradorDeCena:
 
     def quem_cruza(self, x_linha: float) -> list[Veiculo]:
         """Os veículos que cruzam a linha, na ordem em que a cruzam."""
+        return [veiculo for _, veiculo in self.quando_cruzam(x_linha)]
+
+    def quando_cruzam(self, x_linha: float) -> list[tuple[int, Veiculo]]:
+        """O quadro de cada travessia e quem a fez, em ordem de tempo."""
         p = self.parametros
         cruzam: list[tuple[int, Veiculo]] = []
 
@@ -340,4 +344,4 @@ class GeradorDeCena:
                 anterior = atual
 
         cruzam.sort(key=lambda par: par[0])
-        return [veiculo for _, veiculo in cruzam]
+        return cruzam

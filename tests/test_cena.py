@@ -267,6 +267,19 @@ def test_quem_cruza_e_consistente_com_a_contagem_esperada():
 
 
 @pytest.mark.parametrize('sentido', [1, -1])
+def test_o_quadro_da_travessia_e_o_primeiro_depois_da_linha(sentido):
+    """Conferido na mão: no quadro anterior o veículo ainda estava do outro lado."""
+    p = ParametrosCena(quadros=300)
+    p.veiculos = [veiculo(entrada=10, velocidade=6.0, sentido=sentido)]
+    ((quadro, quem),) = GeradorDeCena(p).quando_cruzam(320.0)
+
+    antes, depois = (quem.posicao(q, p.largura) for q in (quadro - 1, quadro))
+    assert antes is not None and depois is not None
+    centro_antes, centro_depois = (x + quem.largura / 2 for x in (antes, depois))
+    assert (centro_antes - 320.0) * sentido < 0 <= (centro_depois - 320.0) * sentido
+
+
+@pytest.mark.parametrize('sentido', [1, -1])
 def test_o_gabarito_vale_nos_dois_sentidos(sentido):
     p = ParametrosCena(quadros=900)
     p.veiculos = veiculos_regulares(5, p, sentido=sentido, semente=4)
