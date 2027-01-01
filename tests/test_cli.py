@@ -5,6 +5,8 @@ from __future__ import annotations
 import io
 import json
 
+import cv2
+import numpy as np
 import pytest
 
 from contaflux import __version__
@@ -401,3 +403,41 @@ def test_rodando_pelo_python_sem_argumento_continua_na_demonstracao(monkeypatch,
     (videos / 'rodovia.mp4').write_bytes(b'')
 
     assert pasta_para_menu_automatico(construir_parser().parse_args([])) is None
+
+
+# --------------------------------------------------------------------------
+# Conferência com gabarito e fita de chegada
+# --------------------------------------------------------------------------
+
+
+def test_gabarito_e_conferido_passagem_por_passagem(tmp_path):
+    primeira, gabarito = tmp_path / 'p.csv', tmp_path / 'g.csv'
+    executar(argumentos('--csv', str(primeira)), io.StringIO())
+    linhas = primeira.read_text(encoding='utf-8').splitlines()
+    # Um veículo a mais no gabarito, longe de todos: a contagem o perdeu.
+    gabarito.write_text('\n'.join([*linhas, '9,0,60.0,sentido B,carro,']), encoding='utf-8')
+    saida = io.StringIO()
+    executar(argumentos('--gabarito', str(gabarito)), saida)
+    assert 'geral: 3 certos, 1 perdidos, 0 inventados' in saida.getvalue()
+    assert 'Perdidos em: 60.0 s' in saida.getvalue()
+
+
+def test_gabarito_ruim_e_recusado_antes_de_contar(tmp_path, capsys):
+    ruim = tmp_path / 'g.csv'
+    ruim.write_text('segundo\n1\n', encoding='utf-8')
+    assert main(['--sem-janela', '--gabarito', str(ruim)]) == 1
+    tela = capsys.readouterr()
+    assert 'falta a coluna sentido' in tela.err
+    assert 'Quadros processados' not in tela.out
+
+
+def test_gabarito_que_nao_existe_e_erro_tratado(tmp_path, capsys):
+    assert main(['--sem-janela', '--gabarito', str(tmp_path / 'nada.csv')]) == 1
+    assert 'nada.csv' in capsys.readouterr().err
+
+
+def test_fita_de_chegada_sai_com_uma_coluna_por_quadro(tmp_path):
+    destino = tmp_path / 'fita.png'
+    assert main(['--sem-janela', '--demo-veiculos', '3', '--fita', str(destino)]) == 0
+    imagem = cv2.imdecode(np.frombuffer(destino.read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+    assert imagem.shape[1] == 232

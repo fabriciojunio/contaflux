@@ -22,10 +22,12 @@ from pathlib import Path
 import cv2
 
 from contaflux import __version__
+from contaflux.avaliacao import TOLERANCIA_S, Travessia, avaliar, ler_travessias
 from contaflux.cena import GeradorDeCena, ParametrosCena, veiculos_regulares
 from contaflux.contagem import Linha
 from contaflux.desenho import anotar, lado_a_lado
 from contaflux.deteccao_yolo import DetectorYolo, UltralyticsIndisponivel
+from contaflux.fita import Fita
 from contaflux.menu import escolher_video
 from contaflux.perfis import PERFIS, obter
 from contaflux.pipeline import ContadorDeFluxo
@@ -220,6 +222,20 @@ def construir_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument('--csv', help='grava as passagens em CSV')
     parser.add_argument('--json', dest='json_saida', help='grava o relatório em JSON')
+    parser.add_argument(
+        '--fita',
+        help='grava em PNG a fita de chegada: uma coluna por quadro, só da linha',
+    )
+    parser.add_argument(
+        '--gabarito',
+        help='CSV com as colunas segundo e sentido, para conferir passagem por passagem',
+    )
+    parser.add_argument(
+        '--tolerancia',
+        type=float,
+        default=TOLERANCIA_S,
+        help=f'segundos aceitos entre a contagem e o gabarito (padrão: {TOLERANCIA_S:g})',
+    )
     parser.add_argument('--gravar', help='grava o vídeo anotado neste caminho')
     parser.add_argument(
         '--largura',
@@ -542,6 +558,9 @@ def _definir_linha(argumentos, largura: int, altura: int, perfil, saida, detecto
 
 def executar(argumentos, saida=sys.stdout) -> Relatorio:
     """Roda o processamento inteiro e devolve o relatório."""
+    # Lido antes de tudo: descobrir que o gabarito está errado depois de contar
+    # um vídeo de uma hora custaria uma hora.
+    gabarito = ler_travessias(argumentos.gabarito) if argumentos.gabarito else None
     entrada = _preparar_entrada(argumentos, saida)
     quadros, largura, altura = entrada.quadros, entrada.largura, entrada.altura
     fps, rotulo, esperado = entrada.fps, entrada.rotulo, entrada.esperado
@@ -584,6 +603,7 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
         quadros_de_aquecimento=aquecimento,
     )
 
+    fita = Fita(linha, fps) if argumentos.fita else None
     mostrar = not argumentos.sem_janela
     escritor = None
     janela = 'Contaflux'
@@ -592,6 +612,8 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
     try:
         for quadro in quadros:
             estado = contador.processar(quadro)
+            if fita is not None:
+                fita.acrescentar(quadro)
 
             precisa_desenhar = mostrar or argumentos.gravar
             if precisa_desenhar:
@@ -651,11 +673,17 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
     if esperado is not None:
         acerto = 'exato' if relatorio.total == esperado else f'esperado {esperado}'
         print(f'Conferência com o gabarito da cena: {acerto}', file=saida)
+    if gabarito is not None:
+        contadas = [Travessia(p.segundo, p.sentido) for p in relatorio.passagens]
+        print(avaliar(gabarito, contadas, argumentos.tolerancia).resumo(), file=saida)
 
     if argumentos.csv:
         print(f'CSV: {relatorio.salvar_csv(argumentos.csv)}', file=saida)
     if argumentos.json_saida:
         print(f'JSON: {relatorio.salvar_json(argumentos.json_saida)}', file=saida)
+    if fita is not None and len(fita):
+        marcas = [p.quadro for p in relatorio.passagens]
+        print(f'Fita de chegada: {fita.salvar(argumentos.fita, marcas)}', file=saida)
     if argumentos.gravar:
         print(f'Vídeo anotado: {Path(argumentos.gravar).resolve()}', file=saida)
 
