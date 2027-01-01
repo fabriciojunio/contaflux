@@ -442,8 +442,11 @@ def montar_detector(escolha: str, perfil, saida=sys.stdout, sintetica: bool = Fa
         return None
 
     if sintetica and escolha == 'auto':
-        print('Cena sintética: contando por movimento, porque o reconhecimento '
-              'não enxerga veículo desenhado.', file=saida)
+        print(
+            'Cena sintética: contando por movimento, porque o reconhecimento '
+            'não enxerga veículo desenhado.',
+            file=saida,
+        )
         return None
 
     try:
@@ -455,8 +458,11 @@ def montar_detector(escolha: str, perfil, saida=sys.stdout, sintetica: bool = Fa
         return None
 
     if sintetica:
-        print('Aviso: reconhecimento pedido numa cena sintética. Os veículos são '
-              'desenhados, e o modelo tende a não reconhecer nenhum.', file=saida)
+        print(
+            'Aviso: reconhecimento pedido numa cena sintética. Os veículos são '
+            'desenhados, e o modelo tende a não reconhecer nenhum.',
+            file=saida,
+        )
     print('Detectando por reconhecimento de veículo (YOLO).', file=saida)
     return detector
 
@@ -483,7 +489,10 @@ def _linha_sugerida(argumentos, largura: int, altura: int, perfil, saida, detect
     try:
         with FonteDeVideo(argumentos.fonte, redimensionar_para=argumentos.largura) as fonte:
             linha, observacao = sugerir_linha(
-                fonte.quadros(), largura, altura, perfil,
+                fonte.quadros(),
+                largura,
+                altura,
+                perfil,
                 QUADROS_DE_OBSERVACAO_RECONHECIMENTO if detector else QUADROS_DE_OBSERVACAO,
                 detector,
             )
@@ -520,8 +529,7 @@ def _ajustar_porte(perfil, observacao, saida):
 
     faixas = FaixasDePorte.relativas(observacao.area_tipica)
     print(
-        f'  Porte ancorado no veículo mediano deste vídeo '
-        f'({observacao.area_tipica:.0f} pixels).',
+        f'  Porte ancorado no veículo mediano deste vídeo ({observacao.area_tipica:.0f} pixels).',
         file=saida,
     )
     return replace(perfil, faixas=faixas)
@@ -533,9 +541,7 @@ def _definir_linha(argumentos, largura: int, altura: int, perfil, saida, detecto
         return analisar_linha(argumentos.linha, largura, altura), None
 
     if argumentos.desenhar_linha and argumentos.fonte != 'demo':
-        quadro = primeiro_quadro_util(
-            argumentos.fonte, pular=30, largura=argumentos.largura
-        )
+        quadro = primeiro_quadro_util(argumentos.fonte, pular=30, largura=argumentos.largura)
         if quadro is not None:
             print('Marque a linha de contagem com o mouse na janela que abriu.', file=saida)
             escolhida = escolher_linha(quadro)
@@ -549,8 +555,7 @@ def _definir_linha(argumentos, largura: int, altura: int, perfil, saida, detecto
             return escolhida, None
 
     if not argumentos.linha_fixa:
-        sugerida, observacao = _linha_sugerida(argumentos, largura, altura, perfil,
-                                               saida, detector)
+        sugerida, observacao = _linha_sugerida(argumentos, largura, altura, perfil, saida, detector)
         if sugerida is not None:
             return sugerida, observacao
 
@@ -570,8 +575,7 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
     # O detector vem antes da linha de proposito: quem observa o trafego para
     # posicionar a linha precisa ser o mesmo que vai contar, senao a linha e
     # posta para objetos que a contagem nem olha.
-    detector = montar_detector(argumentos.detector, perfil, saida,
-                               sintetica=entrada.sintetica)
+    detector = montar_detector(argumentos.detector, perfil, saida, sintetica=entrada.sintetica)
 
     linha, observacao = _definir_linha(argumentos, largura, altura, perfil, saida, detector)
     perfil = _ajustar_porte(perfil, observacao, saida)

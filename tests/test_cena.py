@@ -80,9 +80,7 @@ def test_depois_de_sair_pela_esquerda_nao_ha_posicao():
 @pytest.mark.parametrize('largura_cena', [320, 640, 1280])
 def test_o_veiculo_atravessa_a_cena_inteira(sentido, largura_cena):
     v = veiculo(entrada=0, largura=40, velocidade=5.0, sentido=sentido)
-    posicoes = [
-        p for i in range(400) if (p := v.posicao(i, largura_cena)) is not None
-    ]
+    posicoes = [p for i in range(400) if (p := v.posicao(i, largura_cena)) is not None]
     assert min(posicoes) <= 0
     assert max(posicoes) + 40 >= largura_cena
 
@@ -109,9 +107,7 @@ def test_entradas_sao_espacadas_pelo_intervalo(intervalo):
 @pytest.mark.parametrize('semente', range(1, 12))
 def test_a_mesma_semente_gera_os_mesmos_veiculos(semente):
     p = ParametrosCena()
-    assert veiculos_regulares(5, p, semente=semente) == veiculos_regulares(
-        5, p, semente=semente
-    )
+    assert veiculos_regulares(5, p, semente=semente) == veiculos_regulares(5, p, semente=semente)
 
 
 def test_sementes_diferentes_geram_veiculos_diferentes():

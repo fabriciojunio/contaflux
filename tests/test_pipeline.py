@@ -37,9 +37,7 @@ class DetectorFalso:
 
 def travessia(largura=60, altura=36, area=2400, y=150, passo=30, quadros=12):
     """Roteiro de um veículo atravessando a linha da esquerda para a direita."""
-    return [
-        [Deteccao(int(200 + i * passo), y, largura, altura, area)] for i in range(quadros)
-    ]
+    return [[Deteccao(int(200 + i * passo), y, largura, altura, area)] for i in range(quadros)]
 
 
 def contador(roteiro, aquecimento=0, **opcoes):
@@ -205,9 +203,7 @@ def travessia_longa(passo, quadros=20, avanco=10):
     linha depois de `avanco` quadros.
     """
     inicio = 320 - 30 - passo * avanco
-    return [
-        [Deteccao(int(inicio + i * passo), 150, 60, 36, 2400)] for i in range(quadros)
-    ]
+    return [[Deteccao(int(inicio + i * passo), 150, 60, 36, 2400)] for i in range(quadros)]
 
 
 @pytest.mark.parametrize('passo', [10, 20, 30])

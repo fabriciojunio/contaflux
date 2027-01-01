@@ -156,9 +156,7 @@ class Rastreador:
         # Matriz de distâncias entre onde cada alvo deve estar e cada detecção.
         centros_alvos = np.array([previstos[i] for i in ids], dtype=float)
         centros_novos = np.array([d.centro for d in deteccoes], dtype=float)
-        distancias = np.linalg.norm(
-            centros_alvos[:, None, :] - centros_novos[None, :, :], axis=2
-        )
+        distancias = np.linalg.norm(centros_alvos[:, None, :] - centros_novos[None, :, :], axis=2)
         alcance = [
             self.distancia_maxima * (1.0 if self.alvos[i].passo is None else FOLGA_DA_PREVISAO)
             for i in ids

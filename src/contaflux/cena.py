@@ -194,9 +194,9 @@ def via_de_mao_dupla(
     )
     faixas_da_ida = [int(parametros.altura * f) for f in (0.60, 0.74)]
     faixa_da_volta = int(parametros.altura * 0.42)
-    return [
-        replace(v, y=faixas_da_ida[i % 2] - v.altura // 2) for i, v in enumerate(ida)
-    ] + [replace(v, y=faixa_da_volta - v.altura // 2) for v in volta]
+    return [replace(v, y=faixas_da_ida[i % 2] - v.altura // 2) for i, v in enumerate(ida)] + [
+        replace(v, y=faixa_da_volta - v.altura // 2) for v in volta
+    ]
 
 
 class GeradorDeCena:
@@ -214,9 +214,7 @@ class GeradorDeCena:
         p = self.parametros
         fundo = np.full((p.altura, p.largura, 3), 96, dtype=np.uint8)
         cv2.rectangle(fundo, (0, 0), (p.largura, int(p.altura * 0.3)), (58, 92, 60), -1)
-        cv2.rectangle(
-            fundo, (0, int(p.altura * 0.85)), (p.largura, p.altura), (58, 92, 60), -1
-        )
+        cv2.rectangle(fundo, (0, int(p.altura * 0.85)), (p.largura, p.altura), (58, 92, 60), -1)
         for x in range(0, p.largura, 60):
             cv2.rectangle(
                 fundo,

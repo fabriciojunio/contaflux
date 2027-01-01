@@ -224,9 +224,7 @@ def test_velocidade_estimada_bate_com_a_da_cena(metros_visiveis):
     for quadro in cena.quadros():
         contador.processar(quadro)
 
-    reais = {
-        v.velocidade * 25.0 * escala.metros_por_pixel * 3.6 for v in cena.quem_cruza(320.0)
-    }
+    reais = {v.velocidade * 25.0 * escala.metros_por_pixel * 3.6 for v in cena.quem_cruza(320.0)}
     minimo, maximo = min(reais), max(reais)
 
     medidas = [p.velocidade_kmh for p in contador.passagens if p.velocidade_kmh is not None]

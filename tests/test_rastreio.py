@@ -256,7 +256,11 @@ def test_passo_so_existe_depois_de_alguns_pontos():
 
 def test_passo_ignora_um_salto_da_caixa():
     alvo = Alvo(
-        1, (0, 0), (0, 0, 1, 1), [(0, 0), (6, 0), (40, 0), (18, 0), (24, 0), (30, 0)], list(range(6))
+        1,
+        (0, 0),
+        (0, 0, 1, 1),
+        [(0, 0), (6, 0), (40, 0), (18, 0), (24, 0), (30, 0)],
+        list(range(6)),
     )
     assert alvo.passo == (6.0, 0.0)
 

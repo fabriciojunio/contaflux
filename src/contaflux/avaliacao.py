@@ -133,9 +133,7 @@ def intervalo_de_wilson(acertos: int, total: int, z: float = 1.96) -> tuple[floa
     return (max(0.0, meio - metade), min(1.0, meio + metade))
 
 
-def casar(
-    gabarito: list[float], contados: list[float], tolerancia: float
-) -> list[tuple[int, int]]:
+def casar(gabarito: list[float], contados: list[float], tolerancia: float) -> list[tuple[int, int]]:
     """Pares de posições que ligam o máximo de passagens, com o menor desvio.
 
     Ligar cada uma à mais próxima parece bastar e não basta: em trânsito denso, a

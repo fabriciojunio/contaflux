@@ -301,9 +301,7 @@ def test_o_video_gravado_e_contado_com_o_numero_certo(tmp_path):
     um arquivo vindo de celular.
     """
     destino = tmp_path / 'rodovia.mp4'
-    gravar = construir_parser().parse_args(
-        ['--salvar-demo', str(destino), '--demo-veiculos', '6']
-    )
+    gravar = construir_parser().parse_args(['--salvar-demo', str(destino), '--demo-veiculos', '6'])
     salvar_cena_de_demonstracao(gravar, saida=io.StringIO())
 
     # Movimento explicito: o arquivo em disco perdeu a marca de cena sintetica,

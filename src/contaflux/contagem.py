@@ -51,8 +51,7 @@ class Linha:
         if comprimento < 1e-9:
             return False
         t = (
-            (ponto[0] - self.x1) * (self.x2 - self.x1)
-            + (ponto[1] - self.y1) * (self.y2 - self.y1)
+            (ponto[0] - self.x1) * (self.x2 - self.x1) + (ponto[1] - self.y1) * (self.y2 - self.y1)
         ) / (comprimento**2)
         return -0.05 <= t <= 1.05
 

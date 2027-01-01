@@ -277,12 +277,8 @@ class DetectorDeMovimento:
         forte, completa = self._mascaras(quadro)
 
         pixels = int(forte.shape[0] * forte.shape[1])
-        contornos_fortes, _ = cv2.findContours(
-            forte, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
-        )
-        encontrados = [
-            d for c in contornos_fortes if (d := self._aceita(c, pixels)) is not None
-        ]
+        contornos_fortes, _ = cv2.findContours(forte, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        encontrados = [d for c in contornos_fortes if (d := self._aceita(c, pixels)) is not None]
 
         encontrados.extend(self._objetos_escuros(forte, completa, pixels))
         return encontrados, forte

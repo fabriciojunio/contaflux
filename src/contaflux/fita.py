@@ -59,7 +59,13 @@ class Fita:
             cv2.line(regua, (x, 0), (x, 8 if maior else 4), COR_DO_TEXTO, 1)
             if maior:
                 cv2.putText(
-                    regua, f'{segundo}s', (x + 3, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.4, COR_DO_TEXTO, 1
+                    regua,
+                    f'{segundo}s',
+                    (x + 3, 18),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.4,
+                    COR_DO_TEXTO,
+                    1,
                 )
         for quadro in marcas or ():
             if not 0 <= quadro < len(self):

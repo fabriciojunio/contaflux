@@ -137,9 +137,7 @@ class DetectorYolo:
                 continue
 
             mascara[max(0, y) : y + h, max(0, x) : x + w] = 255
-            encontrados.append(
-                Deteccao(x, y, w, h, area, classe=NOMES.get(int(indice), ''))
-            )
+            encontrados.append(Deteccao(x, y, w, h, area, classe=NOMES.get(int(indice), '')))
 
         return encontrados, mascara
 

@@ -147,9 +147,7 @@ class FonteDeVideo:
 
 def gravar(quadros, caminho: str, fps: float, tamanho: tuple[int, int]) -> int:
     """Grava uma sequência de quadros anotados e devolve quantos foram escritos."""
-    escritor = cv2.VideoWriter(
-        caminho, cv2.VideoWriter.fourcc(*'mp4v'), fps, tamanho
-    )
+    escritor = cv2.VideoWriter(caminho, cv2.VideoWriter.fourcc(*'mp4v'), fps, tamanho)
     if not escritor.isOpened():
         raise FonteIndisponivel(f'Não foi possível gravar em: {caminho}')
 

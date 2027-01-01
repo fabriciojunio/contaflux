@@ -77,7 +77,10 @@ def forca_bruta(gabarito, contados, tolerancia):
             sum(abs(gabarito[i] - contados[j]) for i, j in zip(escolha, ordem, strict=True))
             for escolha in itertools.combinations(range(len(gabarito)), tamanho)
             for ordem in itertools.permutations(range(len(contados)), tamanho)
-            if all(abs(gabarito[i] - contados[j]) <= tolerancia for i, j in zip(escolha, ordem, strict=True))
+            if all(
+                abs(gabarito[i] - contados[j]) <= tolerancia
+                for i, j in zip(escolha, ordem, strict=True)
+            )
         ]
         if somas:
             return tamanho, min(somas)
@@ -155,4 +158,6 @@ def test_gabarito_com_problema_diz_onde(tmp_path, conteudo, motivo):
 def test_dicionario_serve_para_json():
     import json
 
-    assert json.loads(json.dumps(avaliar(ida(1, 9), ida(1)).como_dicionario()))['perdidos_em'] == [9]
+    assert json.loads(json.dumps(avaliar(ida(1, 9), ida(1)).como_dicionario()))['perdidos_em'] == [
+        9
+    ]

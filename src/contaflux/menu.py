@@ -65,9 +65,7 @@ def _texto_de_pasta_vazia(pasta: str) -> str:
     )
 
 
-def escolher_video(
-    pasta: str = PASTA_PADRAO, entrada=input, saida=sys.stdout
-) -> Path | None:
+def escolher_video(pasta: str = PASTA_PADRAO, entrada=input, saida=sys.stdout) -> Path | None:
     """Mostra o menu e devolve o vídeo escolhido, ou None para sair."""
     videos = listar_videos(pasta)
     if not videos:
