@@ -7,6 +7,10 @@ conhecido. Os parâmetros do detector de movimento foram ajustados nesse mesmo
 gerador. Essas cenas exercitam o comportamento implementado; o número de testes
 e a cobertura de código não são acurácia em trânsito real.
 
+O [estudo de resistência](RESISTENCIA.md) usa cenas que não participaram do ajuste
+e mostra em que ruído, luz e espaço entre veículos o método quebra. Continua
+sendo simulação: descreve o método, e não uma rua.
+
 As contagens dos vídeos de exemplo e as inspeções descritas no README são
 registros exploratórios. Sem anotações individuais independentes, elas não
 fornecem precisão, recall ou erro de velocidade de campo.
@@ -28,6 +32,9 @@ fornecem precisão, recall ou erro de velocidade de campo.
    absoluto do total. Um total correto pode esconder erros que se cancelam.
 5. Relatar chuva, noite, reflexos, sombras, tráfego denso, oclusão e veículos
    pequenos. Não somar quadros correlacionados como vídeos independentes.
+
+O passo 4 já está no programa: `--gabarito` faz a correspondência um a um, e
+`--fita` ajuda a anotar o passo 3.
 
 ## Regra geométrica e tempo
 
