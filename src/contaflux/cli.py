@@ -14,18 +14,24 @@ qualquer coisa acontecer é um jeito ruim de começar.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from math import isfinite
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 from contaflux import __version__
+from contaflux.avaliacao import TOLERANCIA_S, Travessia, avaliar, ler_travessias
 from contaflux.cena import GeradorDeCena, ParametrosCena, veiculos_regulares
 from contaflux.contagem import Linha
 from contaflux.desenho import anotar, lado_a_lado
 from contaflux.deteccao_yolo import DetectorYolo, UltralyticsIndisponivel
+from contaflux.fita import Fita
 from contaflux.menu import escolher_video
 from contaflux.perfis import PERFIS, obter
 from contaflux.pipeline import ContadorDeFluxo
@@ -104,10 +110,9 @@ def preparar_console() -> None:
         pass
 
     for fluxo in (sys.stdin, sys.stdout, sys.stderr):
-        try:
-            fluxo.reconfigure(encoding='utf-8')
-        except (AttributeError, ValueError, OSError):
-            pass
+        if isinstance(fluxo, io.TextIOWrapper):
+            with contextlib.suppress(ValueError, OSError):
+                fluxo.reconfigure(encoding='utf-8')
 
 
 def pasta_ao_lado_do_executavel(pasta: str) -> str:
@@ -220,6 +225,20 @@ def construir_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument('--csv', help='grava as passagens em CSV')
     parser.add_argument('--json', dest='json_saida', help='grava o relatório em JSON')
+    parser.add_argument(
+        '--fita',
+        help='grava em PNG a fita de chegada: uma coluna por quadro, só da linha',
+    )
+    parser.add_argument(
+        '--gabarito',
+        help='CSV com as colunas segundo e sentido, para conferir passagem por passagem',
+    )
+    parser.add_argument(
+        '--tolerancia',
+        type=float,
+        default=TOLERANCIA_S,
+        help=f'segundos aceitos entre a contagem e o gabarito (padrão: {TOLERANCIA_S:g})',
+    )
     parser.add_argument('--gravar', help='grava o vídeo anotado neste caminho')
     parser.add_argument(
         '--largura',
@@ -315,7 +334,7 @@ def _cena_de_demonstracao(quantidade: int, inicio: int = 20) -> GeradorDeCena:
 class Entrada:
     """De onde vêm os quadros e o que se sabe sobre eles."""
 
-    quadros: object
+    quadros: Iterable[np.ndarray]
     largura: int
     altura: int
     fps: float
@@ -425,8 +444,11 @@ def montar_detector(escolha: str, perfil, saida=sys.stdout, sintetica: bool = Fa
         return None
 
     if sintetica and escolha == 'auto':
-        print('Cena sintética: contando por movimento, porque o reconhecimento '
-              'não enxerga veículo desenhado.', file=saida)
+        print(
+            'Cena sintética: contando por movimento, porque o reconhecimento '
+            'não enxerga veículo desenhado.',
+            file=saida,
+        )
         return None
 
     try:
@@ -438,8 +460,11 @@ def montar_detector(escolha: str, perfil, saida=sys.stdout, sintetica: bool = Fa
         return None
 
     if sintetica:
-        print('Aviso: reconhecimento pedido numa cena sintética. Os veículos são '
-              'desenhados, e o modelo tende a não reconhecer nenhum.', file=saida)
+        print(
+            'Aviso: reconhecimento pedido numa cena sintética. Os veículos são '
+            'desenhados, e o modelo tende a não reconhecer nenhum.',
+            file=saida,
+        )
     print('Detectando por reconhecimento de veículo (YOLO).', file=saida)
     return detector
 
@@ -466,7 +491,10 @@ def _linha_sugerida(argumentos, largura: int, altura: int, perfil, saida, detect
     try:
         with FonteDeVideo(argumentos.fonte, redimensionar_para=argumentos.largura) as fonte:
             linha, observacao = sugerir_linha(
-                fonte.quadros(), largura, altura, perfil,
+                fonte.quadros(),
+                largura,
+                altura,
+                perfil,
                 QUADROS_DE_OBSERVACAO_RECONHECIMENTO if detector else QUADROS_DE_OBSERVACAO,
                 detector,
             )
@@ -503,8 +531,7 @@ def _ajustar_porte(perfil, observacao, saida):
 
     faixas = FaixasDePorte.relativas(observacao.area_tipica)
     print(
-        f'  Porte ancorado no veículo mediano deste vídeo '
-        f'({observacao.area_tipica:.0f} pixels).',
+        f'  Porte ancorado no veículo mediano deste vídeo ({observacao.area_tipica:.0f} pixels).',
         file=saida,
     )
     return replace(perfil, faixas=faixas)
@@ -516,9 +543,7 @@ def _definir_linha(argumentos, largura: int, altura: int, perfil, saida, detecto
         return analisar_linha(argumentos.linha, largura, altura), None
 
     if argumentos.desenhar_linha and argumentos.fonte != 'demo':
-        quadro = primeiro_quadro_util(
-            argumentos.fonte, pular=30, largura=argumentos.largura
-        )
+        quadro = primeiro_quadro_util(argumentos.fonte, pular=30, largura=argumentos.largura)
         if quadro is not None:
             print('Marque a linha de contagem com o mouse na janela que abriu.', file=saida)
             escolhida = escolher_linha(quadro)
@@ -532,8 +557,7 @@ def _definir_linha(argumentos, largura: int, altura: int, perfil, saida, detecto
             return escolhida, None
 
     if not argumentos.linha_fixa:
-        sugerida, observacao = _linha_sugerida(argumentos, largura, altura, perfil,
-                                               saida, detector)
+        sugerida, observacao = _linha_sugerida(argumentos, largura, altura, perfil, saida, detector)
         if sugerida is not None:
             return sugerida, observacao
 
@@ -542,6 +566,9 @@ def _definir_linha(argumentos, largura: int, altura: int, perfil, saida, detecto
 
 def executar(argumentos, saida=sys.stdout) -> Relatorio:
     """Roda o processamento inteiro e devolve o relatório."""
+    # Lido antes de tudo: descobrir que o gabarito está errado depois de contar
+    # um vídeo de uma hora custaria uma hora.
+    gabarito = ler_travessias(argumentos.gabarito) if argumentos.gabarito else None
     entrada = _preparar_entrada(argumentos, saida)
     quadros, largura, altura = entrada.quadros, entrada.largura, entrada.altura
     fps, rotulo, esperado = entrada.fps, entrada.rotulo, entrada.esperado
@@ -550,8 +577,7 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
     # O detector vem antes da linha de proposito: quem observa o trafego para
     # posicionar a linha precisa ser o mesmo que vai contar, senao a linha e
     # posta para objetos que a contagem nem olha.
-    detector = montar_detector(argumentos.detector, perfil, saida,
-                               sintetica=entrada.sintetica)
+    detector = montar_detector(argumentos.detector, perfil, saida, sintetica=entrada.sintetica)
 
     linha, observacao = _definir_linha(argumentos, largura, altura, perfil, saida, detector)
     perfil = _ajustar_porte(perfil, observacao, saida)
@@ -584,6 +610,7 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
         quadros_de_aquecimento=aquecimento,
     )
 
+    fita = Fita(linha, fps) if argumentos.fita else None
     mostrar = not argumentos.sem_janela
     escritor = None
     janela = 'Contaflux'
@@ -592,6 +619,8 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
     try:
         for quadro in quadros:
             estado = contador.processar(quadro)
+            if fita is not None:
+                fita.acrescentar(quadro)
 
             precisa_desenhar = mostrar or argumentos.gravar
             if precisa_desenhar:
@@ -618,7 +647,7 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
                     if escritor is None:
                         escritor = cv2.VideoWriter(
                             argumentos.gravar,
-                            cv2.VideoWriter_fourcc(*'mp4v'),
+                            cv2.VideoWriter.fourcc(*'mp4v'),
                             fps,
                             (imagem.shape[1], imagem.shape[0]),
                         )
@@ -651,11 +680,17 @@ def executar(argumentos, saida=sys.stdout) -> Relatorio:
     if esperado is not None:
         acerto = 'exato' if relatorio.total == esperado else f'esperado {esperado}'
         print(f'Conferência com o gabarito da cena: {acerto}', file=saida)
+    if gabarito is not None:
+        contadas = [Travessia(p.segundo, p.sentido) for p in relatorio.passagens]
+        print(avaliar(gabarito, contadas, argumentos.tolerancia).resumo(), file=saida)
 
     if argumentos.csv:
         print(f'CSV: {relatorio.salvar_csv(argumentos.csv)}', file=saida)
     if argumentos.json_saida:
         print(f'JSON: {relatorio.salvar_json(argumentos.json_saida)}', file=saida)
+    if fita is not None and len(fita):
+        marcas = [p.quadro for p in relatorio.passagens]
+        print(f'Fita de chegada: {fita.salvar(argumentos.fita, marcas)}', file=saida)
     if argumentos.gravar:
         print(f'Vídeo anotado: {Path(argumentos.gravar).resolve()}', file=saida)
 

@@ -51,7 +51,7 @@ class FaixasDePorte:
             raise ValueError('O limite de carro precisa ser maior que o de moto.')
 
     @classmethod
-    def relativas(cls, area_tipica: float) -> 'FaixasDePorte':
+    def relativas(cls, area_tipica: float) -> FaixasDePorte:
         """Faixas ancoradas no tamanho que os veículos têm neste vídeo.
 
         Limites em pixels absolutos só valem para a câmera em que foram

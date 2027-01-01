@@ -234,3 +234,95 @@ def test_reiniciar_esvazia_e_recomeça_a_numeração():
 
 def test_atualizar_sem_deteccoes_e_sem_alvos_nao_quebra():
     assert Rastreador().atualizar([], 0) == {}
+
+
+# --------------------------------------------------------------------------
+# Previsão e veículos que se cruzam
+# --------------------------------------------------------------------------
+
+
+def andar(rastreador, quadros, *trajetos):
+    """Alimenta o rastreador com retângulos em movimento uniforme."""
+    for indice in quadros:
+        alvos = rastreador.atualizar([det(x0 + v * indice, y) for x0, y, v in trajetos], indice)
+    return alvos
+
+
+def test_passo_so_existe_depois_de_alguns_pontos():
+    rastreador = Rastreador()
+    assert andar(rastreador, range(3), (0, 50, 6))[1].passo is None
+    assert andar(rastreador, range(3, 5), (0, 50, 6))[1].passo == (6.0, 0.0)
+
+
+def test_passo_ignora_um_salto_da_caixa():
+    alvo = Alvo(
+        1,
+        (0, 0),
+        (0, 0, 1, 1),
+        [(0, 0), (6, 0), (40, 0), (18, 0), (24, 0), (30, 0)],
+        list(range(6)),
+    )
+    assert alvo.passo == (6.0, 0.0)
+
+
+def test_passo_desconta_os_quadros_em_que_o_alvo_sumiu():
+    alvo = Alvo(1, (0, 0), (0, 0, 1, 1), [(0, 0), (6, 0), (36, 0), (42, 0)], [0, 1, 6, 7])
+    assert alvo.passo == (6.0, 0.0)
+
+
+def test_sem_ritmo_a_previsao_e_o_ultimo_centro():
+    assert Alvo(1, (10, 20), (0, 0, 1, 1), [(10, 20)], [0]).previsto(9) == (10, 20)
+
+
+def test_cruzamento_em_uma_mancha_so_preserva_as_duas_identidades():
+    rastreador = Rastreador()
+    andar(rastreador, range(10), (0, 50, 6), (200, 70, -6))
+    # Do quadro 10 ao 17 os dois aparecem como uma mancha única.
+    for indice in range(10, 18):
+        ida, volta = 6 * indice, 200 - 6 * indice
+        esquerda, direita = min(ida, volta), max(ida, volta) + 40
+        mancha = Deteccao(esquerda, 50, direita - esquerda, 50, 2200)
+        alvos = rastreador.atualizar([mancha], indice)
+        assert set(alvos) == {1, 2}
+        assert alvos[1].encoberto_ha == alvos[2].encoberto_ha == indice - 9
+    alvos = andar(rastreador, range(18, 24), (0, 50, 6), (200, 70, -6))
+    assert set(alvos) == {1, 2}
+    assert alvos[1].centro == (6 * 23 + 20, 65)
+    assert alvos[2].centro == (200 - 6 * 23 + 20, 85)
+    assert alvos[1].encoberto_ha == 0
+
+
+def test_posicao_prevista_nao_entra_na_trajetoria():
+    rastreador = Rastreador()
+    andar(rastreador, range(10), (0, 50, 6), (110, 70, -6))
+    pontos = len(rastreador.alvos[1].trajetoria)
+    rastreador.atualizar([Deteccao(40, 50, 90, 50, 2200)], 10)
+    assert rastreador.alvos[1].encoberto_ha == 1
+    assert len(rastreador.alvos[1].trajetoria) == pontos
+
+
+def test_dois_pedacos_do_mesmo_caminhao_nao_viram_dois_veiculos():
+    """Os pedaços andam juntos: quando se unem, sobra um só."""
+    rastreador = Rastreador(tolerancia_sumico=5)
+    andar(rastreador, range(10), (0, 50, 6), (50, 50, 6))
+    for indice in range(10, 20):
+        alvos = rastreador.atualizar([Deteccao(6 * indice, 50, 90, 30, 2400)], indice)
+    assert len(alvos) == 1
+
+
+def test_quem_para_dentro_da_mancha_deixa_de_ser_empurrado():
+    rastreador = Rastreador(tolerancia_sumico=4)
+    andar(rastreador, range(10), (0, 50, 6), (110, 70, -6))
+    for indice in range(10, 40):
+        rastreador.atualizar([Deteccao(0, 0, 640, 360, 9000)], indice)
+    assert all(a.encoberto_ha <= 12 for a in rastreador.alvos.values())
+    assert len(rastreador.alvos) == 1
+
+
+def test_quem_sai_nao_empresta_a_identidade_a_quem_entra():
+    """Faixas vizinhas, na borda: 64 pixels separam um carro do outro."""
+    rastreador = Rastreador(distancia_maxima=90.0)
+    andar(rastreador, range(20), (500, 216, 6))
+    rastreador.alvos[1].contado = True
+    alvos = rastreador.atualizar([det(620, 152)], 20)
+    assert alvos[2].contado is False

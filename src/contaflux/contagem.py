@@ -51,8 +51,7 @@ class Linha:
         if comprimento < 1e-9:
             return False
         t = (
-            (ponto[0] - self.x1) * (self.x2 - self.x1)
-            + (ponto[1] - self.y1) * (self.y2 - self.y1)
+            (ponto[0] - self.x1) * (self.x2 - self.x1) + (ponto[1] - self.y1) * (self.y2 - self.y1)
         ) / (comprimento**2)
         return -0.05 <= t <= 1.05
 
@@ -106,7 +105,7 @@ class ContadorDeLinha:
                 continue
             self._lado_anterior[identificador] = lado_atual
 
-            if anterior is None or alvo.contado:
+            if anterior is None or centro_anterior is None or alvo.contado:
                 continue
             if alvo.quadros_visto < self.quadros_minimos:
                 continue
@@ -117,10 +116,8 @@ class ContadorDeLinha:
             # informa onde cruzou. Interpola a interseção entre os dois centros.
             lado_do_centro = self.linha.lado(centro_anterior)
             fracao = lado_do_centro / (lado_do_centro - lado_atual)
-            cruzamento = tuple(
-                antes + fracao * (depois - antes)
-                for antes, depois in zip(centro_anterior, alvo.centro)
-            )
+            (x0, y0), (x1, y1) = centro_anterior, alvo.centro
+            cruzamento = (x0 + fracao * (x1 - x0), y0 + fracao * (y1 - y0))
             if not self.linha.dentro_do_segmento(cruzamento):
                 continue
 

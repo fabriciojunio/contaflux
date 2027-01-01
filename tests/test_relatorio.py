@@ -116,9 +116,7 @@ def test_velocidade_media_de_nenhuma_medida_e_nada():
 @pytest.mark.parametrize('quadros', [1500, 3000, 7500])
 @pytest.mark.parametrize('total', [1, 5, 20])
 def test_fluxo_por_minuto(quadros, total):
-    r = Relatorio(
-        'teste', quadros_processados=quadros, fps=25.0, passagens=[passagem()] * total
-    )
+    r = Relatorio('teste', quadros_processados=quadros, fps=25.0, passagens=[passagem()] * total)
     minutos = quadros / 25.0 / 60.0
     assert r.veiculos_por_minuto == pytest.approx(total / minutos)
 

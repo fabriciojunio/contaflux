@@ -9,8 +9,8 @@ from contaflux.contagem import Linha
 from contaflux.selecao import (
     EXTENSOES,
     EstadoDoDesenho,
-    desenhar_previa,
     descrever,
+    desenhar_previa,
     listar_videos,
     primeiro_quadro_util,
 )
@@ -193,9 +193,7 @@ def test_previa_com_linha_pronta_muda_a_instrucao(quadro):
     pronta.clicar(100, 100)
     pronta.clicar(500, 300)
 
-    assert not np.array_equal(
-        desenhar_previa(quadro, meio), desenhar_previa(quadro, pronta)
-    )
+    assert not np.array_equal(desenhar_previa(quadro, meio), desenhar_previa(quadro, pronta))
 
 
 def test_previa_preserva_formato(quadro):

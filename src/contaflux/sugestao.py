@@ -182,7 +182,7 @@ def linha_a_partir_de(
     observacao: Observacao, largura: int, altura: int, cobertura: float = 0.9
 ) -> Linha | None:
     """Perpendicular ao tráfego, passando pelo centro da via."""
-    if not observacao.confiavel:
+    if not observacao.confiavel or observacao.centro is None or observacao.eixo is None:
         return None
 
     cx, cy = observacao.centro

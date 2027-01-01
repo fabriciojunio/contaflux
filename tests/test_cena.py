@@ -7,6 +7,8 @@ números errados e param de valer alguma coisa.
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import pytest
 
@@ -78,9 +80,7 @@ def test_depois_de_sair_pela_esquerda_nao_ha_posicao():
 @pytest.mark.parametrize('largura_cena', [320, 640, 1280])
 def test_o_veiculo_atravessa_a_cena_inteira(sentido, largura_cena):
     v = veiculo(entrada=0, largura=40, velocidade=5.0, sentido=sentido)
-    posicoes = [
-        p for i in range(400) if (p := v.posicao(i, largura_cena)) is not None
-    ]
+    posicoes = [p for i in range(400) if (p := v.posicao(i, largura_cena)) is not None]
     assert min(posicoes) <= 0
     assert max(posicoes) + 40 >= largura_cena
 
@@ -101,15 +101,13 @@ def test_entradas_sao_espacadas_pelo_intervalo(intervalo):
     p = ParametrosCena()
     veiculos = veiculos_regulares(6, p, intervalo=intervalo, semente=1)
     entradas = [v.entrada_quadro for v in veiculos]
-    assert all(b - a == intervalo for a, b in zip(entradas, entradas[1:]))
+    assert all(b - a == intervalo for a, b in itertools.pairwise(entradas))
 
 
 @pytest.mark.parametrize('semente', range(1, 12))
 def test_a_mesma_semente_gera_os_mesmos_veiculos(semente):
     p = ParametrosCena()
-    assert veiculos_regulares(5, p, semente=semente) == veiculos_regulares(
-        5, p, semente=semente
-    )
+    assert veiculos_regulares(5, p, semente=semente) == veiculos_regulares(5, p, semente=semente)
 
 
 def test_sementes_diferentes_geram_veiculos_diferentes():
@@ -262,6 +260,19 @@ def test_quem_cruza_e_consistente_com_a_contagem_esperada():
     p.veiculos = veiculos_regulares(9, p, semente=6)
     cena = GeradorDeCena(p)
     assert len(cena.quem_cruza(320.0)) == cena.travessias_esperadas(320.0)
+
+
+@pytest.mark.parametrize('sentido', [1, -1])
+def test_o_quadro_da_travessia_e_o_primeiro_depois_da_linha(sentido):
+    """Conferido na mão: no quadro anterior o veículo ainda estava do outro lado."""
+    p = ParametrosCena(quadros=300)
+    p.veiculos = [veiculo(entrada=10, velocidade=6.0, sentido=sentido)]
+    ((quadro, quem),) = GeradorDeCena(p).quando_cruzam(320.0)
+
+    antes, depois = (quem.posicao(q, p.largura) for q in (quadro - 1, quadro))
+    assert antes is not None and depois is not None
+    centro_antes, centro_depois = (x + quem.largura / 2 for x in (antes, depois))
+    assert (centro_antes - 320.0) * sentido < 0 <= (centro_depois - 320.0) * sentido
 
 
 @pytest.mark.parametrize('sentido', [1, -1])

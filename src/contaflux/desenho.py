@@ -17,6 +17,7 @@ import numpy as np
 from contaflux.contagem import Contagem, Linha
 from contaflux.rastreio import Alvo
 
+
 def sem_acento(texto: str) -> str:
     """Texto que o OpenCV consegue desenhar.
 
@@ -25,11 +26,7 @@ def sem_acento(texto: str) -> str:
     removido apenas aqui, na hora de desenhar. O relatório, o CSV e o JSON
     continuam com a grafia certa, porque ali nada impede.
     """
-    return (
-        unicodedata.normalize('NFKD', texto)
-        .encode('ascii', 'ignore')
-        .decode('ascii')
-    )
+    return unicodedata.normalize('NFKD', texto).encode('ascii', 'ignore').decode('ascii')
 
 
 VERDE = (80, 220, 100)

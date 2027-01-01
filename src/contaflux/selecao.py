@@ -163,7 +163,7 @@ def primeiro_quadro_util(caminho: str | Path, pular: int = 0, largura: int | Non
         return None
 
     quadro = None
-    for indice in range(pular + 1):
+    for _ in range(pular + 1):
         ok, lido = captura.read()
         if not ok:
             break

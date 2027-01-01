@@ -111,9 +111,7 @@ class Relatorio:
             ),
             'passagens': [p.como_linha() for p in self.passagens],
         }
-        destino.write_text(
-            json.dumps(conteudo, ensure_ascii=False, indent=2), encoding='utf-8'
-        )
+        destino.write_text(json.dumps(conteudo, ensure_ascii=False, indent=2), encoding='utf-8')
         return destino
 
     def resumo(self) -> str:

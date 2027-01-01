@@ -113,9 +113,7 @@ def test_escolha_valida_devolve_o_arquivo(tmp_path):
 def test_escolha_invalida_pergunta_de_novo(tmp_path):
     criar(tmp_path, 'a.mp4')
     saida = io.StringIO()
-    escolhido = escolher_video(
-        str(tmp_path), entrada=respostas('abc', '9', '1'), saida=saida
-    )
+    escolhido = escolher_video(str(tmp_path), entrada=respostas('abc', '9', '1'), saida=saida)
     assert escolhido.name == 'a.mp4'
     assert saida.getvalue().count('número') >= 1
 

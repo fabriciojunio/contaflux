@@ -103,15 +103,14 @@ def baixar(video: VideoDeExemplo, forcar: bool = False) -> tuple[bool, str]:
 
     try:
         pedido = urllib.request.Request(video.url, headers={'User-Agent': 'contaflux'})
-        with urllib.request.urlopen(pedido, timeout=TEMPO_LIMITE) as resposta:
-            with parcial.open('wb') as arquivo:
-                total = 0
-                while True:
-                    pedaco = resposta.read(BLOCO)
-                    if not pedaco:
-                        break
-                    arquivo.write(pedaco)
-                    total += len(pedaco)
+        with (
+            urllib.request.urlopen(pedido, timeout=TEMPO_LIMITE) as resposta,
+            parcial.open('wb') as arquivo,
+        ):
+            total = 0
+            while pedaco := resposta.read(BLOCO):
+                arquivo.write(pedaco)
+                total += len(pedaco)
     except (urllib.error.URLError, OSError, TimeoutError) as erro:
         parcial.unlink(missing_ok=True)
         return False, f'falhou: {erro}'

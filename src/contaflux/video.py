@@ -90,7 +90,7 @@ class FonteDeVideo:
         if self._ao_vivo:
             self._captura, self.backend = _abrir_camera(int(origem))
         else:
-            caminho = Path(origem)
+            caminho = Path(str(origem))
             if not caminho.exists():
                 raise FonteIndisponivel(f'Arquivo não encontrado: {origem}')
             self._captura = cv2.VideoCapture(str(caminho))
@@ -138,7 +138,7 @@ class FonteDeVideo:
         if self._captura is not None:
             self._captura.release()
 
-    def __enter__(self) -> 'FonteDeVideo':
+    def __enter__(self) -> FonteDeVideo:
         return self
 
     def __exit__(self, *_) -> None:
@@ -147,9 +147,7 @@ class FonteDeVideo:
 
 def gravar(quadros, caminho: str, fps: float, tamanho: tuple[int, int]) -> int:
     """Grava uma sequência de quadros anotados e devolve quantos foram escritos."""
-    escritor = cv2.VideoWriter(
-        caminho, cv2.VideoWriter_fourcc(*'mp4v'), fps, tamanho
-    )
+    escritor = cv2.VideoWriter(caminho, cv2.VideoWriter.fourcc(*'mp4v'), fps, tamanho)
     if not escritor.isOpened():
         raise FonteIndisponivel(f'Não foi possível gravar em: {caminho}')
 

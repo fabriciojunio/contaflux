@@ -14,7 +14,7 @@ demais faria os testes passarem sem dizer nada sobre vídeo de verdade.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import cv2
 import numpy as np
@@ -117,12 +117,17 @@ def veiculos_regulares(
                 largura=largura,
                 altura=altura,
                 velocidade=float(gerador.uniform(4.5, 7.5)),
-                cor=tuple(int(v) for v in gerador.integers(40, 220, 3)),
+                cor=_sortear_cor(gerador, 40, 220),
                 sentido=sentido,
                 porte=CARRO,
             )
         )
     return veiculos
+
+
+def _sortear_cor(gerador: np.random.Generator, menor: int, maior: int) -> tuple[int, int, int]:
+    azul, verde, vermelho = gerador.integers(menor, maior, 3)
+    return int(azul), int(verde), int(vermelho)
 
 
 def veiculos_variados(
@@ -159,12 +164,39 @@ def veiculos_variados(
                 # para medir classificação por tamanho, e um veículo de baixo
                 # contraste que some antes de ser classificado só embaralharia
                 # o que o teste mede.
-                cor=tuple(int(v) for v in gerador.integers(150, 240, 3)),
+                cor=_sortear_cor(gerador, 150, 240),
                 sentido=sentido,
                 porte=porte,
             )
         )
     return veiculos
+
+
+def via_de_mao_dupla(
+    por_sentido: int,
+    parametros: ParametrosCena,
+    intervalo: int = 52,
+    semente: int | None = None,
+) -> list[Veiculo]:
+    """Dois sentidos ao mesmo tempo, cada um na sua faixa.
+
+    Quem vem da esquerda usa as duas faixas de baixo e quem vem da direita usa a
+    de cima. As filas entram alternadas, então os veículos se cruzam perto do
+    meio da cena, que é onde fica a linha de contagem. É o pior lugar para duas
+    manchas se encostarem, e é também o mais comum em via de verdade.
+    """
+    base = semente if semente is not None else parametros.semente
+    # O segundo sorteio precisa ser outro, e não o vizinho: sementes em sequência
+    # fariam o sentido B de uma cena repetir o sentido A da cena seguinte.
+    ida = veiculos_regulares(por_sentido, parametros, intervalo, 1, base)
+    volta = veiculos_regulares(
+        por_sentido, parametros, intervalo, -1, base + 5000, inicio=20 + intervalo // 2
+    )
+    faixas_da_ida = [int(parametros.altura * f) for f in (0.60, 0.74)]
+    faixa_da_volta = int(parametros.altura * 0.42)
+    return [replace(v, y=faixas_da_ida[i % 2] - v.altura // 2) for i, v in enumerate(ida)] + [
+        replace(v, y=faixa_da_volta - v.altura // 2) for v in volta
+    ]
 
 
 class GeradorDeCena:
@@ -182,9 +214,7 @@ class GeradorDeCena:
         p = self.parametros
         fundo = np.full((p.altura, p.largura, 3), 96, dtype=np.uint8)
         cv2.rectangle(fundo, (0, 0), (p.largura, int(p.altura * 0.3)), (58, 92, 60), -1)
-        cv2.rectangle(
-            fundo, (0, int(p.altura * 0.85)), (p.largura, p.altura), (58, 92, 60), -1
-        )
+        cv2.rectangle(fundo, (0, int(p.altura * 0.85)), (p.largura, p.altura), (58, 92, 60), -1)
         for x in range(0, p.largura, 60):
             cv2.rectangle(
                 fundo,
@@ -273,7 +303,7 @@ class GeradorDeCena:
         """Grava a cena em arquivo, para poder ser aberta como vídeo real."""
         p = self.parametros
         escritor = cv2.VideoWriter(
-            caminho, cv2.VideoWriter_fourcc(*'mp4v'), p.fps, (p.largura, p.altura)
+            caminho, cv2.VideoWriter.fourcc(*'mp4v'), p.fps, (p.largura, p.altura)
         )
         try:
             for quadro in self.quadros():
@@ -292,6 +322,10 @@ class GeradorDeCena:
 
     def quem_cruza(self, x_linha: float) -> list[Veiculo]:
         """Os veículos que cruzam a linha, na ordem em que a cruzam."""
+        return [veiculo for _, veiculo in self.quando_cruzam(x_linha)]
+
+    def quando_cruzam(self, x_linha: float) -> list[tuple[int, Veiculo]]:
+        """O quadro de cada travessia e quem a fez, em ordem de tempo."""
         p = self.parametros
         cruzam: list[tuple[int, Veiculo]] = []
 
@@ -308,4 +342,4 @@ class GeradorDeCena:
                 anterior = atual
 
         cruzam.sort(key=lambda par: par[0])
-        return [veiculo for _, veiculo in cruzam]
+        return cruzam

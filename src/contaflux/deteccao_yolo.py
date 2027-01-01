@@ -126,7 +126,7 @@ class DetectorYolo:
         coordenadas = caixas.xyxy.cpu().numpy()
         indices = caixas.cls.int().cpu().numpy()
 
-        for (x1, y1, x2, y2), indice in zip(coordenadas, indices):
+        for (x1, y1, x2, y2), indice in zip(coordenadas, indices, strict=True):
             x, y = int(x1), int(y1)
             w, h = int(x2 - x1), int(y2 - y1)
             if w <= 0 or h <= 0:
@@ -137,9 +137,7 @@ class DetectorYolo:
                 continue
 
             mascara[max(0, y) : y + h, max(0, x) : x + w] = 255
-            encontrados.append(
-                Deteccao(x, y, w, h, area, classe=NOMES.get(int(indice), ''))
-            )
+            encontrados.append(Deteccao(x, y, w, h, area, classe=NOMES.get(int(indice), '')))
 
         return encontrados, mascara
 

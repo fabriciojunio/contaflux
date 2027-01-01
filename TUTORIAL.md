@@ -233,6 +233,36 @@ Para processar sem abrir janela, útil para rodar vários de uma vez:
 python -m contaflux videos/01-rodovia-de-frente.mp4 --sem-janela --csv resultado.csv
 ```
 
+### Conferir se a contagem está certa
+
+O total certo pode esconder erros que se cancelam. Para conferir de verdade:
+
+1. Gere a fita de chegada. Cada coluna é um quadro do vídeo, só no lugar da linha, e
+   cada veículo que passa aparece como uma mancha:
+
+   ```
+   python -m contaflux via.mp4 --fita fita.png
+   ```
+
+2. Assista ao vídeo e anote cada passagem em um CSV com duas colunas. Use os mesmos
+   nomes de sentido que o programa mostra no resumo:
+
+   ```
+   segundo,sentido
+   3.2,sentido A
+   5.9,sentido B
+   ```
+
+3. Rode com o gabarito. O programa diz quantos encontrou, quantos perdeu, quantos
+   inventou e em que instante:
+
+   ```
+   python -m contaflux via.mp4 --gabarito anotado.csv
+   ```
+
+Anote antes de olhar o resultado do programa. Quem já viu o número tende a concordar
+com ele.
+
 ---
 
 ## 6. Câmera ao vivo
