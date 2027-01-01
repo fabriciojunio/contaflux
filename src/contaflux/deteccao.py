@@ -107,6 +107,12 @@ class Deteccao:
     def centro(self) -> tuple[float, float]:
         return (self.x + self.largura / 2.0, self.y + self.altura / 2.0)
 
+    def contem(self, ponto: tuple[float, float]) -> bool:
+        return (
+            self.x <= ponto[0] <= self.x + self.largura
+            and self.y <= ponto[1] <= self.y + self.altura
+        )
+
     @property
     def proporcao(self) -> float:
         return self.largura / self.altura if self.altura else 0.0
