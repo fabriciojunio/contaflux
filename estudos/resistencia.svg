@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="Quatro gráficos com a parte dos cruzamentos encontrados e das contagens corretas conforme pioram o ruído, a luz e o espaço entre os veículos." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="700" rx="10" fill="#ffffff"/>
+<text x="58.0" y="44.0" font-size="22" font-weight="700" fill="#191919">Até onde a contagem aguenta</text>
+<text x="58.0" y="68.0" font-size="13" fill="#666666">30 cenas e 240 veículos simulados por ponto. Traço claro: intervalo de 95%, sorteando cenas inteiras.</text>
+<circle cx="64.0" cy="94.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="76.0" y="98.0" font-size="13" fill="#191919">cruzamentos encontrados</text>
+<rect x="264.6" y="89.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="281.6" y="98.0" font-size="13" fill="#191919">contagens corretas</text>
+<text x="58.0" y="134.0" font-size="15" font-weight="600" fill="#191919">Ruído do sensor</text>
+<line x1="58" x2="408" y1="340.0" y2="340.0" stroke="#e4e4e4"/>
+<text x="50.0" y="344.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
+<line x1="58" x2="408" y1="292.5" y2="292.5" stroke="#e4e4e4"/>
+<text x="50.0" y="296.5" font-size="11" fill="#666666" text-anchor="end">25%</text>
+<line x1="58" x2="408" y1="245.0" y2="245.0" stroke="#e4e4e4"/>
+<text x="50.0" y="249.0" font-size="11" fill="#666666" text-anchor="end">50%</text>
+<line x1="58" x2="408" y1="197.5" y2="197.5" stroke="#e4e4e4"/>
+<text x="50.0" y="201.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
+<line x1="58" x2="408" y1="150.0" y2="150.0" stroke="#e4e4e4"/>
+<text x="50.0" y="154.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
+<text x="93.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">4</text>
+<text x="163.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">8</text>
+<text x="233.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">12</text>
+<text x="303.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">16</text>
+<text x="373.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">20</text>
+<text x="233.0" y="376.0" font-size="11" fill="#666666" text-anchor="middle">desvio em tons</text>
+<polyline points="88.0,150.8 158.0,150.8 228.0,151.6 298.0,150.8 368.0,340.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<line x1="88.0" x2="88.0" y1="152.4" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="88.0" cy="150.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="158.0" x2="158.0" y1="152.4" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="158.0" cy="150.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="228.0" x2="228.0" y1="154.0" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="228.0" cy="151.6" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="298.0" x2="298.0" y1="152.4" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="298.0" cy="150.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="368.0" x2="368.0" y1="340.0" y2="340.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="368.0" cy="340.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="98.0,150.8 168.0,150.0 238.0,150.0 308.0,196.3 378.0,340.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<line x1="98.0" x2="98.0" y1="152.4" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="93.0" y="145.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="168.0" x2="168.0" y1="150.0" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="163.0" y="145.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="238.0" x2="238.0" y1="150.0" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="233.0" y="145.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="308.0" x2="308.0" y1="203.6" y2="189.5" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="303.0" y="191.3" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="378.0" x2="378.0" y1="340.0" y2="340.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="373.0" y="335.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="299.0" y="212.3" font-size="12" font-weight="600" fill="#191919" text-anchor="end">76%</text>
+<text x="389.0" y="332.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">0%</text>
+<text x="498.0" y="134.0" font-size="15" font-weight="600" fill="#191919">Oscilação da luz</text>
+<line x1="498" x2="848" y1="340.0" y2="340.0" stroke="#e4e4e4"/>
+<text x="490.0" y="344.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
+<line x1="498" x2="848" y1="292.5" y2="292.5" stroke="#e4e4e4"/>
+<text x="490.0" y="296.5" font-size="11" fill="#666666" text-anchor="end">25%</text>
+<line x1="498" x2="848" y1="245.0" y2="245.0" stroke="#e4e4e4"/>
+<text x="490.0" y="249.0" font-size="11" fill="#666666" text-anchor="end">50%</text>
+<line x1="498" x2="848" y1="197.5" y2="197.5" stroke="#e4e4e4"/>
+<text x="490.0" y="201.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
+<line x1="498" x2="848" y1="150.0" y2="150.0" stroke="#e4e4e4"/>
+<text x="490.0" y="154.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
+<text x="533.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">0</text>
+<text x="603.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">5</text>
+<text x="673.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">10</text>
+<text x="743.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">20</text>
+<text x="813.0" y="358.0" font-size="12" fill="#191919" text-anchor="middle">30</text>
+<text x="673.0" y="376.0" font-size="11" fill="#666666" text-anchor="middle">% do brilho</text>
+<polyline points="528.0,150.8 598.0,150.0 668.0,150.0 738.0,150.0 808.0,150.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<line x1="528.0" x2="528.0" y1="152.4" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="528.0" cy="150.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="598.0" x2="598.0" y1="150.0" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="598.0" cy="150.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="668.0" x2="668.0" y1="150.0" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="668.0" cy="150.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="738.0" x2="738.0" y1="150.0" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="738.0" cy="150.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="808.0" x2="808.0" y1="150.0" y2="150.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="808.0" cy="150.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="538.0,150.8 608.0,150.8 678.0,151.6 748.0,150.8 818.0,150.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<line x1="538.0" x2="538.0" y1="152.4" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="533.0" y="145.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="608.0" x2="608.0" y1="152.3" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="603.0" y="145.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="678.0" x2="678.0" y1="153.9" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="673.0" y="146.6" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="748.0" x2="748.0" y1="152.3" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="743.0" y="145.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="818.0" x2="818.0" y1="152.3" y2="150.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="813.0" y="145.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="58.0" y="419.0" font-size="15" font-weight="600" fill="#191919">Intervalo, mão única</text>
+<line x1="58" x2="408" y1="625.0" y2="625.0" stroke="#e4e4e4"/>
+<text x="50.0" y="629.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
+<line x1="58" x2="408" y1="577.5" y2="577.5" stroke="#e4e4e4"/>
+<text x="50.0" y="581.5" font-size="11" fill="#666666" text-anchor="end">25%</text>
+<line x1="58" x2="408" y1="530.0" y2="530.0" stroke="#e4e4e4"/>
+<text x="50.0" y="534.0" font-size="11" fill="#666666" text-anchor="end">50%</text>
+<line x1="58" x2="408" y1="482.5" y2="482.5" stroke="#e4e4e4"/>
+<text x="50.0" y="486.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
+<line x1="58" x2="408" y1="435.0" y2="435.0" stroke="#e4e4e4"/>
+<text x="50.0" y="439.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
+<text x="93.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">26</text>
+<text x="163.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">16</text>
+<text x="233.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">12</text>
+<text x="303.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">8</text>
+<text x="373.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">6</text>
+<text x="233.0" y="661.0" font-size="11" fill="#666666" text-anchor="middle">quadros entre veículos</text>
+<polyline points="88.0,435.8 158.0,435.8 228.0,436.6 298.0,447.7 368.0,471.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<line x1="88.0" x2="88.0" y1="437.4" y2="435.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="88.0" cy="435.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="158.0" x2="158.0" y1="437.4" y2="435.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="158.0" cy="435.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="228.0" x2="228.0" y1="439.0" y2="435.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="228.0" cy="436.6" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="298.0" x2="298.0" y1="452.4" y2="442.1" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="298.0" cy="447.7" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="368.0" x2="368.0" y1="479.3" y2="463.5" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="368.0" cy="471.4" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="98.0,435.8 168.0,435.0 238.0,435.0 308.0,435.0 378.0,435.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<line x1="98.0" x2="98.0" y1="437.4" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="93.0" y="430.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="168.0" x2="168.0" y1="435.0" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="163.0" y="430.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="238.0" x2="238.0" y1="435.0" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="233.0" y="430.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="308.0" x2="308.0" y1="435.0" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="303.0" y="430.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="378.0" x2="378.0" y1="435.0" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="373.0" y="430.0" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="289.0" y="463.7" font-size="12" font-weight="600" fill="#191919" text-anchor="end">93%</text>
+<text x="359.0" y="487.4" font-size="12" font-weight="600" fill="#191919" text-anchor="end">81%</text>
+<text x="498.0" y="419.0" font-size="15" font-weight="600" fill="#191919">Intervalo, mão dupla</text>
+<line x1="498" x2="848" y1="625.0" y2="625.0" stroke="#e4e4e4"/>
+<text x="490.0" y="629.0" font-size="11" fill="#666666" text-anchor="end">0%</text>
+<line x1="498" x2="848" y1="577.5" y2="577.5" stroke="#e4e4e4"/>
+<text x="490.0" y="581.5" font-size="11" fill="#666666" text-anchor="end">25%</text>
+<line x1="498" x2="848" y1="530.0" y2="530.0" stroke="#e4e4e4"/>
+<text x="490.0" y="534.0" font-size="11" fill="#666666" text-anchor="end">50%</text>
+<line x1="498" x2="848" y1="482.5" y2="482.5" stroke="#e4e4e4"/>
+<text x="490.0" y="486.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
+<line x1="498" x2="848" y1="435.0" y2="435.0" stroke="#e4e4e4"/>
+<text x="490.0" y="439.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
+<text x="533.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">52</text>
+<text x="603.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">36</text>
+<text x="673.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">28</text>
+<text x="743.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">20</text>
+<text x="813.0" y="643.0" font-size="12" fill="#191919" text-anchor="middle">14</text>
+<text x="673.0" y="661.0" font-size="11" fill="#666666" text-anchor="middle">quadros entre veículos</text>
+<polyline points="528.0,435.8 598.0,435.8 668.0,436.6 738.0,446.9 808.0,462.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<line x1="528.0" x2="528.0" y1="437.4" y2="435.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="528.0" cy="435.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="598.0" x2="598.0" y1="437.4" y2="435.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="598.0" cy="435.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="668.0" x2="668.0" y1="439.0" y2="435.0" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="668.0" cy="436.6" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="738.0" x2="738.0" y1="451.6" y2="442.1" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="738.0" cy="446.9" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="808.0" x2="808.0" y1="469.8" y2="455.6" stroke="#257de0" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="808.0" cy="462.7" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="538.0,435.8 608.0,436.6 678.0,435.8 748.0,435.8 818.0,436.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<line x1="538.0" x2="538.0" y1="437.4" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="533.0" y="430.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="608.0" x2="608.0" y1="438.9" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="603.0" y="431.6" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="678.0" x2="678.0" y1="437.4" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="673.0" y="430.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="748.0" x2="748.0" y1="437.6" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="743.0" y="430.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<line x1="818.0" x2="818.0" y1="439.6" y2="435.0" stroke="#f47230" stroke-width="2" stroke-opacity="0.45"/>
+<rect x="813.0" y="431.8" width="10" height="10" rx="2" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="729.0" y="462.9" font-size="12" font-weight="600" fill="#191919" text-anchor="end">94%</text>
+<text x="799.0" y="478.7" font-size="12" font-weight="600" fill="#191919" text-anchor="end">85%</text>
+</svg>

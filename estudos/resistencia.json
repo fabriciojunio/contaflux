@@ -1,0 +1,391 @@
+{
+  "versao": "1.0.0",
+  "cenas_por_ponto": 30,
+  "tolerancia_s": 0.4,
+  "condicoes": {
+    "ruido": {
+      "nome": "Ruído do sensor",
+      "unidade": "desvio em tons",
+      "pontos": [
+        {
+          "valor": 4,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 1,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 0.9958,
+          "precisao_ic95": [
+            0.9875,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 8,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 0,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 1.0,
+          "precisao_ic95": [
+            1.0,
+            1.0
+          ],
+          "cenas_exatas": 29
+        },
+        {
+          "valor": 12,
+          "passaram": 240,
+          "acertos": 238,
+          "perdidos": 2,
+          "inventados": 0,
+          "cobertura": 0.9917,
+          "cobertura_ic95": [
+            0.9792,
+            1.0
+          ],
+          "precisao": 1.0,
+          "precisao_ic95": [
+            1.0,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 16,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 77,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 0.7563,
+          "precisao_ic95": [
+            0.7177,
+            0.7921
+          ],
+          "cenas_exatas": 1
+        },
+        {
+          "valor": 20,
+          "passaram": 240,
+          "acertos": 0,
+          "perdidos": 240,
+          "inventados": 9,
+          "cobertura": 0.0,
+          "cobertura_ic95": [
+            0.0,
+            0.0
+          ],
+          "precisao": 0.0,
+          "precisao_ic95": [
+            0.0,
+            0.0
+          ],
+          "cenas_exatas": 0
+        }
+      ]
+    },
+    "luz": {
+      "nome": "Oscilação da luz",
+      "unidade": "% do brilho",
+      "pontos": [
+        {
+          "valor": 0,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 1,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 0.9958,
+          "precisao_ic95": [
+            0.9875,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 5,
+          "passaram": 240,
+          "acertos": 240,
+          "perdidos": 0,
+          "inventados": 1,
+          "cobertura": 1.0,
+          "cobertura_ic95": [
+            1.0,
+            1.0
+          ],
+          "precisao": 0.9959,
+          "precisao_ic95": [
+            0.9877,
+            1.0
+          ],
+          "cenas_exatas": 29
+        },
+        {
+          "valor": 10,
+          "passaram": 240,
+          "acertos": 240,
+          "perdidos": 0,
+          "inventados": 2,
+          "cobertura": 1.0,
+          "cobertura_ic95": [
+            1.0,
+            1.0
+          ],
+          "precisao": 0.9917,
+          "precisao_ic95": [
+            0.9796,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 20,
+          "passaram": 240,
+          "acertos": 240,
+          "perdidos": 0,
+          "inventados": 1,
+          "cobertura": 1.0,
+          "cobertura_ic95": [
+            1.0,
+            1.0
+          ],
+          "precisao": 0.9959,
+          "precisao_ic95": [
+            0.9877,
+            1.0
+          ],
+          "cenas_exatas": 29
+        },
+        {
+          "valor": 30,
+          "passaram": 240,
+          "acertos": 240,
+          "perdidos": 0,
+          "inventados": 1,
+          "cobertura": 1.0,
+          "cobertura_ic95": [
+            1.0,
+            1.0
+          ],
+          "precisao": 0.9959,
+          "precisao_ic95": [
+            0.9877,
+            1.0
+          ],
+          "cenas_exatas": 29
+        }
+      ]
+    },
+    "mao_unica": {
+      "nome": "Intervalo, mão única",
+      "unidade": "quadros entre veículos",
+      "pontos": [
+        {
+          "valor": 26,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 1,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 0.9958,
+          "precisao_ic95": [
+            0.9875,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 16,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 0,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 1.0,
+          "precisao_ic95": [
+            1.0,
+            1.0
+          ],
+          "cenas_exatas": 29
+        },
+        {
+          "valor": 12,
+          "passaram": 240,
+          "acertos": 238,
+          "perdidos": 2,
+          "inventados": 0,
+          "cobertura": 0.9917,
+          "cobertura_ic95": [
+            0.9792,
+            1.0
+          ],
+          "precisao": 1.0,
+          "precisao_ic95": [
+            1.0,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 8,
+          "passaram": 240,
+          "acertos": 224,
+          "perdidos": 16,
+          "inventados": 0,
+          "cobertura": 0.9333,
+          "cobertura_ic95": [
+            0.9083,
+            0.9625
+          ],
+          "precisao": 1.0,
+          "precisao_ic95": [
+            1.0,
+            1.0
+          ],
+          "cenas_exatas": 16
+        },
+        {
+          "valor": 6,
+          "passaram": 240,
+          "acertos": 194,
+          "perdidos": 46,
+          "inventados": 0,
+          "cobertura": 0.8083,
+          "cobertura_ic95": [
+            0.7667,
+            0.85
+          ],
+          "precisao": 1.0,
+          "precisao_ic95": [
+            1.0,
+            1.0
+          ],
+          "cenas_exatas": 5
+        }
+      ]
+    },
+    "mao_dupla": {
+      "nome": "Intervalo, mão dupla",
+      "unidade": "quadros entre veículos",
+      "pontos": [
+        {
+          "valor": 52,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 1,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 0.9958,
+          "precisao_ic95": [
+            0.9876,
+            1.0
+          ],
+          "cenas_exatas": 28
+        },
+        {
+          "valor": 36,
+          "passaram": 240,
+          "acertos": 239,
+          "perdidos": 1,
+          "inventados": 2,
+          "cobertura": 0.9958,
+          "cobertura_ic95": [
+            0.9875,
+            1.0
+          ],
+          "precisao": 0.9917,
+          "precisao_ic95": [
+            0.9795,
+            1.0
+          ],
+          "cenas_exatas": 27
+        },
+        {
+          "valor": 28,
+          "passaram": 240,
+          "acertos": 238,
+          "perdidos": 2,
+          "inventados": 1,
+          "cobertura": 0.9917,
+          "cobertura_ic95": [
+            0.9792,
+            1.0
+          ],
+          "precisao": 0.9958,
+          "precisao_ic95": [
+            0.9875,
+            1.0
+          ],
+          "cenas_exatas": 27
+        },
+        {
+          "valor": 20,
+          "passaram": 240,
+          "acertos": 225,
+          "perdidos": 15,
+          "inventados": 1,
+          "cobertura": 0.9375,
+          "cobertura_ic95": [
+            0.9125,
+            0.9625
+          ],
+          "precisao": 0.9956,
+          "precisao_ic95": [
+            0.9865,
+            1.0
+          ],
+          "cenas_exatas": 16
+        },
+        {
+          "valor": 14,
+          "passaram": 240,
+          "acertos": 205,
+          "perdidos": 35,
+          "inventados": 2,
+          "cobertura": 0.8542,
+          "cobertura_ic95": [
+            0.8167,
+            0.8917
+          ],
+          "precisao": 0.9903,
+          "precisao_ic95": [
+            0.976,
+            1.0
+          ],
+          "cenas_exatas": 6
+        }
+      ]
+    }
+  }
+}
