@@ -117,6 +117,10 @@ project, the nano model takes 0.16 seconds per frame and the large one 1.32, whi
 seventy-one minutes. That is why it is optional, and why the executable does not include it: without the package, the program says so and uses
 background subtraction.
 
+Mind the license: Contaflux is MIT, but the `ultralytics` package and the YOLO models are AGPL-3.0. They are not shipped in this repository. Anyone
+installing the recognition mode for their own use is free to do so; anyone distributing it, or offering a product built on it as a service, must follow
+the AGPL or hold the commercial license.
+
 ## How it works, in four stages
 
 **1. Background subtraction.** The camera is fixed, so everything that changes between frames is movement. The model used is MOG2, which represents each

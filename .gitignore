@@ -8,6 +8,9 @@ dist/
 .coverage
 *.mp4
 
+# O modelo é baixado pelo ultralytics na primeira execução e tem licença própria.
+*.pt
+
 # Gerado pelo PyInstaller a cada empacotamento
 Contaflux.spec
 

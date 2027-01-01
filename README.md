@@ -140,6 +140,11 @@ quadros é a diferença entre nove e setenta e um minutos. Por isso ele é
 opcional, e por isso o executável não o inclui: sem o pacote, o programa avisa e
 usa a subtração de fundo.
 
+Atenção à licença: o Contaflux é MIT, mas o pacote `ultralytics` e os modelos YOLO
+são AGPL-3.0. Eles não vêm neste repositório. Quem instala o modo de
+reconhecimento para uso próprio pode usar à vontade; quem distribui ou oferece
+como serviço um produto com ele precisa seguir a AGPL ou ter a licença comercial.
+
 ## Como funciona, em quatro etapas
 
 **1. Subtração de fundo.** A câmera é fixa, então tudo que muda entre quadros é
