@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import io
 import sys
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
@@ -109,8 +110,9 @@ def preparar_console() -> None:
         pass
 
     for fluxo in (sys.stdin, sys.stdout, sys.stderr):
-        with contextlib.suppress(AttributeError, ValueError, OSError):
-            fluxo.reconfigure(encoding='utf-8')  # type: ignore[union-attr]
+        if isinstance(fluxo, io.TextIOWrapper):
+            with contextlib.suppress(ValueError, OSError):
+                fluxo.reconfigure(encoding='utf-8')
 
 
 def pasta_ao_lado_do_executavel(pasta: str) -> str:
